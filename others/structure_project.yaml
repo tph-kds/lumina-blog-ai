@@ -1,0 +1,98 @@
+# lumina-blog-ai/others/structure_project.yaml
+
+project_name: lumina-blog-ai
+
+root_structure:
+  src:
+    web:
+      app: {}
+        # empty map denotes root of web app
+
+    server: {}
+      # empty map denotes root of backend server
+
+    ai-agent:
+      main.py: null
+      agent_logic.py: null
+      core:
+        prompt_manager.py: null
+        chain_of_thought.py: null
+      schemas:
+        api_models.py: null
+      requirements.txt: null
+
+  infra:
+    docker-compose.yml: null
+    nginx.conf: null
+
+  .github:
+    workflows:
+      ci-cd.yml: null
+
+  tests:
+    ai-agent:
+      test_agent_logic.py: null
+      test_prompt_manager.py: null
+  docs:
+    architecture.md: null
+    setup_guide.md: null
+  
+  scripts:
+    setup_env.sh: |
+      #!/bin/bash
+      echo "🔍 Checking dependencies..."
+      command -v node >/dev/null 2>&1 || { echo >&2 "❌ Node.js is required."; exit 1; }
+      command -v go >/dev/null 2>&1 || { echo >&2 "❌ Go is required."; exit 1; }
+      command -v python3 >/dev/null 2>&1 || { echo >&2 "❌ Python 3 is required."; exit 1; }
+      echo "✅ All dependencies found. Run 'make install' to setup."
+
+  Makefile: |
+      install:
+        cd src/web && npm install
+        cd src/server && go mod download
+        cd src/ai-agent && pip install -r requirements.txt
+
+      dev:
+        make -j 3 dev-web dev-server dev-ai
+
+      dev-web:
+        cd src/web && npm run dev
+
+      dev-server:
+        cd src/server && go run cmd/api/main.go
+
+      dev-ai:
+        cd src/ai-agent && uvicorn main:app --reload
+
+  .env.example: null
+  .gitignore: null
+  requirements.txt: null
+  setup.py: null
+  pyproject.toml: null
+  tox.ini: null
+
+  README.md: |
+    # Lumina Blog AI
+
+    Lumina Blog AI is an advanced AI-powered blogging platform designed to streamline content creation and management. This project leverages cutting-edge AI technologies to assist bloggers in generating high-quality articles, optimizing SEO, and enhancing reader engagement.
+
+    ## Features
+
+    - AI-driven content generation
+    - SEO optimization tools
+    - User-friendly interface
+    - Multi-platform support
+
+    ## Getting Started
+
+    To get started with Lumina Blog AI, follow the setup guide in the `docs/setup_guide.md` file.
+
+    ## Contributing
+
+    Contributions are welcome! Please refer to the `CONTRIBUTING.md` file for guidelines on how to contribute to this project.
+
+    ## License
+
+    This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+
