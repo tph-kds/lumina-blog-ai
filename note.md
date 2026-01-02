@@ -65,3 +65,65 @@ lumina-blog-ai/
 ├── Makefile                         # Automation: `make install`, `make dev`
 ├── README.md                        # The Professional Showcase
 └── .env.example                     # Template for all secrets
+
+
+
+
+
+
+
+
+<!-- Project Initialization -->
+## Frontend Setup
+npx create-next-app@latest liquid-blog-app/ . --yes
+
+#### ->>>> go pass the next level tree of source code
+cd liquid-blog-app
+npm install @tiptap/react @tiptap/starter-kit @tiptap/extension-image @tiptap/extension-youtube @tiptap/extension-code-block-lowlight lowlight
+npm install react-dom@latest
+npm install tailwindcss @tailwindcss/postcss postcss
+npm install three @react-three/fiber @react-three/drei
+
+
+<!-- Install Shadcn UI into this project -->
+npx shadcn@latest init
++ Base Color: Slate
+
+
+
+#### ->>>> To run on dev env:
+npm run dev
+
+
+
+## Backend Setup
+go mod init github.com/tph-kds/lumina-blog-ai/src/server
+
+#### ->>>> Installation of all dependencies
+go get -u github.com/gin-gonic/gin
+go get -u gorm.io/gorm
+go get -u gorm.io/driver/postgres
+
+#### ->>>> To run on dev env:
+go run ./cmd/api
+
+## AI Modeling Setup
+
+
+## Structure Database 
+
++ Employing PostgreSQL: User Management, Authentication, Category, and Metadata (Blog Post). These are a precisely crucial ones and have to relevant relationships. 
+
++ Utilizing MongoDB: Storage of the detailed contents from Blog (Tiptap JSON) and AI's reponse history.
+
+
+#### Upload Videos & Images
+- https://cloudinary.com/pricing
+
+
+
+#### Video Reference:
+- https://www.youtube.com/watch?v=tI_Nt32_4wM
+- https://www.youtube.com/watch?v=L5CsIkO5xv4
+
+
